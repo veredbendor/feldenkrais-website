@@ -345,6 +345,53 @@ export default function Home() {
             <Card className="border border-primary/10 bg-card shadow-[var(--shadow-soft)] h-full">
               <CardContent className="p-6 md:p-8 h-full">
                 <div className="flex h-full flex-col space-y-4">
+                  <div className="grid sm:grid-cols-[140px_1fr] gap-6 md:gap-8 items-start">
+                    <div className="relative aspect-[3/4] rounded-lg overflow-hidden mx-auto sm:mx-0 w-full max-w-[140px]">
+                      <Image
+                        src="/images/leiah-bowden.jpg"
+                        alt="Leiah Bowden, Lightspeak Transformational Arts"
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col space-y-4">
+                      <div
+                        className="flex gap-0.5 text-primary text-lg"
+                        role="img"
+                        aria-label="Rated 5 out of 5 stars"
+                      >
+                        <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                      </div>
+                      <blockquote className="text-lg md:text-xl font-light leading-relaxed text-balance">
+                        &ldquo;When I walked in, I had to hold onto the wall to climb the two
+                        steps. When I left, I walked down those steps easily and
+                        confidently.&rdquo;
+                      </blockquote>
+                    </div>
+                  </div>
+                  <p className="text-lg leading-relaxed text-muted-foreground">
+                    I arrived feeling unbalanced, and I left with my knees feeling so much
+                    stronger. The session itself was such a treat, and so relaxing.
+                    Vered&rsquo;s movements were calming and made me feel completely and gently
+                    supported. Every movement felt welcome, with just the right amount of
+                    pressure. When she bent my legs and my feet, not once did she go farther than
+                    was comfortable. I could feel my knees, ankles, wrists, shoulders and elbows
+                    all let go of tension. I feel so much stronger, easier in my body and more
+                    fluid than I did when I walked in!
+                  </p>
+                  <div className="flex-1" aria-hidden="true" />
+                  <footer className="pt-4 border-t border-border">
+                    <p className="text-sm font-medium">Leiah Bowden</p>
+                    <p className="text-xs text-muted-foreground">
+                      Lightspeak Transformational Arts
+                    </p>
+                  </footer>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="border border-primary/10 bg-card shadow-[var(--shadow-soft)] h-full">
+              <CardContent className="p-6 md:p-8 h-full">
+                <div className="flex h-full flex-col space-y-4">
                   <div
                     className="flex gap-0.5 text-primary text-lg"
                     role="img"
