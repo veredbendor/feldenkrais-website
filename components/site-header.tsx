@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/logo"
-import { BOOKING_URL } from "@/lib/site"
+import { BOOKING_PATH } from "@/lib/site"
 
 export function SiteHeader({
-  cta = { label: "Book a session", href: BOOKING_URL },
+  cta = { label: "Book a session", href: BOOKING_PATH },
 }: {
   cta?: { label: string; href: string }
 }) {

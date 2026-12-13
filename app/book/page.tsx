@@ -3,7 +3,8 @@ import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { BOOKING_URL, PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
+import { CAL_URL, PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
+import { BookingEmbed } from "@/components/booking-embed"
 
 export default function BookPage() {
   return (
@@ -46,8 +47,35 @@ export default function BookPage() {
         </div>
       </section>
 
-      {/* Session Details Card & Booking */}
+      {/* Booking embed */}
       <section className="py-8 md:py-10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto space-y-6">
+            <div className="rounded-lg border border-primary/10 bg-card overflow-hidden shadow-[var(--shadow-soft)]">
+              <BookingEmbed />
+            </div>
+            <p className="text-center text-sm text-muted-foreground">
+              Prefer a new tab?{" "}
+              <a
+                href={CAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                Open the booking page
+              </a>
+              . Trouble booking? Call{" "}
+              <a href={`tel:${PHONE_TEL}`} className="text-primary hover:underline">
+                {PHONE_DISPLAY}
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Session details & QR */}
+      <section className="pb-12 md:pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-md mx-auto space-y-6">
             <Card className="border border-primary/20 bg-card shadow-md">
@@ -56,14 +84,9 @@ export default function BookPage() {
                   <h2 className="text-xl md:text-2xl font-light">Private Session</h2>
                   <p className="text-sm text-muted-foreground">60 min &middot; $120</p>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Button asChild className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90">
-                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Your Session</a>
-                  </Button>
-                  <Button asChild variant="outline" className="flex-1 border-primary/30">
-                    <a href={`tel:${PHONE_TEL}`}>Free 15-minute call</a>
-                  </Button>
-                </div>
+                <Button asChild variant="outline" className="w-full border-primary/30">
+                  <a href={`tel:${PHONE_TEL}`}>Free 15-minute call</a>
+                </Button>
                 <p className="text-xs text-muted-foreground text-center">
                   Not sure if this is right for you? Call {PHONE_DISPLAY} and ask.
                 </p>
@@ -74,7 +97,7 @@ export default function BookPage() {
             <div className="flex flex-col items-center gap-3">
               <div className="relative w-32 h-32 rounded overflow-hidden border border-primary/10 bg-white p-1">
                 <Image
-                  src="/images/booking-qr-code.jpg"
+                  src="/images/booking-qr-code.png"
                   alt="Scan to book your session"
                   fill
                   className="object-contain"
