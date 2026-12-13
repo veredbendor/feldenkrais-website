@@ -5,6 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { PHONE_DISPLAY } from "@/lib/site"
 
 export const FAQ = [
   {
@@ -58,6 +59,10 @@ export const FAQ = [
   {
     q: "Where are you located?",
     a: "A quiet home studio in Rohnert Park, a few minutes from Cotati, Penngrove, Petaluma and south Santa Rosa. Parking is easy. You get the exact address with your booking confirmation.",
+  },
+  {
+    q: "Still have a question?",
+    a: `Text me at ${PHONE_DISPLAY}.`,
   },
 ]
 

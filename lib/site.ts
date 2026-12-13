@@ -16,4 +16,7 @@ export const BOOKING_PATH = "/book"
 export const PHONE_DISPLAY = "(707) 583-9472"
 export const PHONE_TEL = "+17075839472"
 
+/** SMS deep link. Many desktops ignore sms:, so always show PHONE_DISPLAY as plain text too. */
+export const PHONE_SMS = `sms:${PHONE_TEL}`
+
 export const EMAIL = "bendor.vered@gmail.com"

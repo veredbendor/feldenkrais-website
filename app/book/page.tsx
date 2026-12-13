@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { CAL_URL, PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
+import { CAL_URL, PHONE_TEL, PHONE_SMS, PHONE_DISPLAY } from "@/lib/site"
 import { BookingEmbed } from "@/components/booking-embed"
 
 export default function BookPage() {
@@ -85,10 +85,11 @@ export default function BookPage() {
                   <p className="text-sm text-muted-foreground">60 min &middot; $120</p>
                 </div>
                 <Button asChild variant="outline" className="w-full border-primary/30">
-                  <a href={`tel:${PHONE_TEL}`}>Free 15-minute call</a>
+                  <a href={PHONE_SMS}>Text me a question</a>
                 </Button>
                 <p className="text-xs text-muted-foreground text-center">
-                  Not sure if this is right for you? Call {PHONE_DISPLAY} and ask.
+                  {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons,
+                  usually the same day.
                 </p>
               </CardContent>
             </Card>
