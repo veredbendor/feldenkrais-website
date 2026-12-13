@@ -1,5 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card"
-import Image from "next/image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { CAL_URL, PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
@@ -50,40 +48,6 @@ export default function BookPage() {
               </a>
               .
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Session details & QR */}
-      <section className="pb-12 md:pb-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-md mx-auto space-y-6">
-            <Card className="border border-primary/20 bg-card shadow-md">
-              <CardContent className="p-6 space-y-5">
-                <div className="text-center space-y-1">
-                  <h2 className="text-xl md:text-2xl font-light">Private Session</h2>
-                  <p className="text-sm text-muted-foreground">60 min &middot; $120</p>
-                </div>
-                <AskButton size="default" className="w-full border-primary/30" />
-                <p className="text-xs text-muted-foreground text-center">
-                  {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons,
-                  usually the same day.
-                </p>
-              </CardContent>
-            </Card>
-
-            {/* QR Code */}
-            <div className="flex flex-col items-center gap-3">
-              <div className="relative w-32 h-32 rounded overflow-hidden border border-primary/10 bg-white p-1">
-                <Image
-                  src="/images/booking-qr-code.png"
-                  alt="Scan to book your session"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <p className="text-sm text-muted-foreground">Or scan to book</p>
-            </div>
           </div>
         </div>
       </section>
