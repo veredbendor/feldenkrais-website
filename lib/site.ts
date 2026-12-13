@@ -4,7 +4,7 @@ export const SITE_URL =
 export const SITE_NAME = "Sonoma Feldenkrais"
 
 /** Cal.com booking link for the 60-minute private session (username/event-slug). */
-export const CAL_LINK = "veredfeldenkrais/feldenkrais-session"
+export const CAL_LINK = "vered-ben-dor-lf7aqb/feldenkrais-session"
 
 /** Full Cal.com booking URL. Fallback "open in a new tab" link under the embed. */
 export const CAL_URL = `https://cal.com/${CAL_LINK}`
