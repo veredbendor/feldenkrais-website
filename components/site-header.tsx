@@ -1,12 +1,14 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/logo"
-import { BOOKING_URL } from "@/lib/site"
+import { BOOKING_PATH } from "@/lib/site"
 
 export function SiteHeader({
-  cta = { label: "Book a session", href: BOOKING_URL },
+  cta = { label: "Book a session", href: BOOKING_PATH },
+  hideCta = false,
 }: {
   cta?: { label: string; href: string }
+  hideCta?: boolean
 }) {
   const isExternal = cta.href.startsWith("http")
   return (
@@ -56,18 +58,20 @@ export function SiteHeader({
             Questions
           </Link>
         </nav>
-        <Button
-          asChild
-          className="rounded-full lg:h-11 lg:px-6 lg:text-base bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
-        >
-          {isExternal ? (
-            <a href={cta.href} target="_blank" rel="noopener noreferrer">
-              {cta.label}
-            </a>
-          ) : (
-            <a href={cta.href}>{cta.label}</a>
-          )}
-        </Button>
+        {!hideCta && (
+          <Button
+            asChild
+            className="rounded-full lg:h-11 lg:px-6 lg:text-base bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
+          >
+            {isExternal ? (
+              <a href={cta.href} target="_blank" rel="noopener noreferrer">
+                {cta.label}
+              </a>
+            ) : (
+              <a href={cta.href}>{cta.label}</a>
+            )}
+          </Button>
+        )}
       </div>
     </header>
   )

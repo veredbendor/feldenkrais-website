@@ -9,8 +9,9 @@ import { WhatFeldenkraisSection } from "@/components/sections/what-feldenkrais"
 import { PricingSection } from "@/components/sections/pricing"
 import { BioSection } from "@/components/sections/bio"
 import { FaqSection } from "@/components/sections/faq"
+import { AskButton } from "@/components/ask-button"
 import {
-  BOOKING_URL,
+  BOOKING_PATH,
   SITE_URL,
   SITE_NAME,
   PHONE_DISPLAY,
@@ -47,7 +48,7 @@ const localBusinessSchema = {
   ],
   potentialAction: {
     "@type": "ReserveAction",
-    target: BOOKING_URL,
+    target: `${SITE_URL}/book`,
   },
 }
 
@@ -83,7 +84,7 @@ export default function Home() {
                 size="lg"
                 className="group w-full sm:w-auto rounded-full h-11 px-7 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
               >
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                <a href={BOOKING_PATH}>
                   Book a session
                   <span className="flex size-6 items-center justify-center rounded-full bg-primary-foreground/15 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5">
                     <svg
@@ -101,17 +102,14 @@ export default function Home() {
                   </span>
                 </a>
               </Button>
-              <Button
-                asChild
+              <AskButton
                 size="lg"
-                variant="outline"
                 className="w-full sm:w-auto rounded-full h-11 px-7 border-primary/25 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
-              >
-                <a href={`tel:${PHONE_TEL}`}>Free 15-minute call</a>
-              </Button>
+              />
             </div>
             <p className="text-xs text-muted-foreground">
-              Not sure if this is right for you? Call {PHONE_DISPLAY} and ask.
+              {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons, usually
+              the same day.
             </p>
           </div>
         </div>
@@ -485,7 +483,7 @@ export default function Home() {
                   size="lg"
                   className="group w-full rounded-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
                 >
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                  <a href={BOOKING_PATH}>
                     See available times
                     <span className="flex size-6 items-center justify-center rounded-full bg-primary-foreground/15 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5">
                       <svg
@@ -503,17 +501,6 @@ export default function Home() {
                     </span>
                   </a>
                 </Button>
-                <div className="flex flex-col items-center gap-3">
-                  <div className="relative w-28 h-28 rounded overflow-hidden border border-primary/10 bg-white p-1">
-                    <Image
-                      src="/images/booking-qr-code.jpg"
-                      alt="Scan to book a Feldenkrais lesson"
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                  <p className="text-xs text-muted-foreground">Or scan to book from your phone</p>
-                </div>
                 <div className="grid sm:grid-cols-2 gap-3 text-sm pt-4 border-t border-border">
                   <a href={`tel:${PHONE_TEL}`} className="text-primary hover:underline">
                     {PHONE_DISPLAY}

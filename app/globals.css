@@ -125,3 +125,29 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Device-aware Ask button. Unlayered so it overrides the button's inline-flex
+   utility. Touch (coarse pointer) shows the sms: link; a mouse/trackpad
+   (hover + fine pointer) shows the form trigger. No JS, no user-agent sniffing. */
+.ask-desktop {
+  display: none;
+}
+.ask-touch {
+  display: inline-flex;
+}
+@media (pointer: coarse) {
+  .ask-touch {
+    display: inline-flex;
+  }
+  .ask-desktop {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask-touch {
+    display: none;
+  }
+  .ask-desktop {
+    display: inline-flex;
+  }
+}

@@ -1,7 +1,8 @@
 import type { ElementType } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { BOOKING_URL, PHONE_TEL } from "@/lib/site"
+import { AskButton } from "@/components/ask-button"
+import { BOOKING_PATH, PHONE_DISPLAY } from "@/lib/site"
 
 export function PricingSection({ as: Heading = "h2" }: { as?: ElementType }) {
   return (
@@ -41,7 +42,7 @@ export function PricingSection({ as: Heading = "h2" }: { as?: ElementType }) {
                   asChild
                   className="group flex-1 rounded-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
                 >
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                  <a href={BOOKING_PATH}>
                     Book a session
                     <span className="flex size-6 items-center justify-center rounded-full bg-primary-foreground/15 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5">
                       <svg
@@ -59,14 +60,15 @@ export function PricingSection({ as: Heading = "h2" }: { as?: ElementType }) {
                     </span>
                   </a>
                 </Button>
-                <Button
-                  asChild
-                  variant="outline"
+                <AskButton
+                  size="default"
                   className="flex-1 rounded-full h-11 border-primary/25 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
-                >
-                  <a href={`tel:${PHONE_TEL}`}>Free 15-minute call</a>
-                </Button>
+                />
               </div>
+              <p className="text-xs text-muted-foreground text-center">
+                {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons, usually
+                the same day.
+              </p>
             </CardContent>
           </Card>
         </div>
