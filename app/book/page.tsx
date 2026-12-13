@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { CAL_URL, PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
+import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
 import { BookingEmbed } from "@/components/booking-embed"
 import { AskButton } from "@/components/ask-button"
 
@@ -29,20 +29,9 @@ export default function BookPage() {
       <section className="py-8 md:py-10">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto space-y-6">
-            <div className="rounded-lg border border-primary/10 bg-card overflow-hidden shadow-[var(--shadow-soft)]">
-              <BookingEmbed />
-            </div>
+            <BookingEmbed />
             <p className="text-center text-sm text-muted-foreground">
-              Prefer a new tab?{" "}
-              <a
-                href={CAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
-                Open the booking page
-              </a>
-              . Trouble booking? Call{" "}
+              Trouble booking? Call or text{" "}
               <a href={`tel:${PHONE_TEL}`} className="text-primary hover:underline">
                 {PHONE_DISPLAY}
               </a>

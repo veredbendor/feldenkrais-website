@@ -6,6 +6,10 @@ import { CAL_LINK } from "@/lib/site"
 
 const NAMESPACE = "feldenkrais-session"
 
+// Site --primary (oklch(0.45 0.03 90)) as hex. Cal colors the booker from the
+// cal-brand CSS variable; brandColor on the config is the older alias.
+const BRAND = "#5C5542"
+
 // Inline Cal.com embed for the 60-minute private session. Opens straight on the
 // date and time picker for this one event type. Light theme, brand olive to
 // match the site. getCalApi styling runs once after the embed script loads.
@@ -21,7 +25,7 @@ export function BookingEmbed() {
         layout: "month_view",
         cssVarsPerTheme: {
           light: {
-            "cal-brand": "#5C5542",
+            "cal-brand": BRAND,
             "cal-brand-emphasis": "#49432F",
             "cal-brand-text": "#FFFFFF",
           },
@@ -45,7 +49,7 @@ export function BookingEmbed() {
         namespace={NAMESPACE}
         calLink={CAL_LINK}
         style={{ width: "100%", height: "100%", overflow: "scroll" }}
-        config={{ layout: "month_view", theme: "light" }}
+        config={{ layout: "month_view", theme: "light", brandColor: BRAND }}
       />
     </div>
   )
