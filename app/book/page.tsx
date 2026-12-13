@@ -14,34 +14,14 @@ export default function BookPage() {
       {/* Hero Section */}
       <section className="py-10 md:py-14">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-3">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
             <h1 className="text-3xl md:text-4xl font-light tracking-tight text-balance">Book a Private Session</h1>
             <p className="text-base md:text-lg font-light text-muted-foreground">
               For pain that has not resolved, for balance you can trust, and for moving well at any age
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Bio & Session Details */}
-      <section className="py-6 md:py-8 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <div className="grid md:grid-cols-[180px_1fr] gap-6 items-start">
-              <div className="relative aspect-[3/4] rounded-lg overflow-hidden mx-auto md:mx-0 w-full max-w-[180px]">
-                <Image
-                  src="/images/vered-headshot.png"
-                  alt="Vered Ben-Dor, Feldenkrais Practitioner"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="space-y-3">
-                <p className="text-base font-medium">Vered Ben-Dor</p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Guild Certified Feldenkrais Practitioner since 1994. I trained for four years at Emerson College in England, which means I have been doing this work for more than thirty years. Through gentle, hands-on guided movement I help you find easier ways to move, so there is less pain and more ease in daily life.
-                </p>
-              </div>
+            <p className="text-base font-medium">60 minutes, $120. Rohnert Park home studio.</p>
+            <div className="flex justify-center">
+              <AskButton size="default" className="border-primary/30" />
             </div>
           </div>
         </div>
