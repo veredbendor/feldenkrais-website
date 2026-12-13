@@ -31,6 +31,49 @@ Replaced the "Free 15-minute call" option with a text-first "Text me a question"
 - No em dashes in changed files
 - No new sections or features (no contact form, no chat widget)
 
+## Device-aware AskButton (same branch)
+
+Made the "Text me a question" action device-aware and added a desktop question
+form that emails through the existing Resend setup.
+
+### What changed
+
+- `components/ask-button.tsx` (new): one `AskButton` used everywhere. Renders
+  both variants; CSS decides which shows, no user-agent sniffing, no window
+  branching.
+  - Touch (primary pointer coarse): label "Text me a question", href
+    `PHONE_SMS`. Behavior unchanged from before.
+  - Mouse/trackpad (hover + fine pointer): label "Ask me a question", opens a
+    shadcn Dialog with a form.
+  - Outline variant so booking stays the primary filled action. Same size.
+- `app/globals.css`: added `.ask-touch` / `.ask-desktop` rules toggled by
+  `(pointer: coarse)` vs `(hover: hover) and (pointer: fine)`. Unlayered so they
+  override the button's inline-flex utility.
+- `app/actions/ask.ts` (new): `sendQuestion` server action. Reuses the Resend
+  client, the `onboarding@resend.dev` from address, and `EMAIL` as recipient
+  (same as the workshop action). Subject "Website question from {name}", body
+  has all fields, `replyTo` set when the contact looks like an email. Honeypot
+  field plus length checks. No captcha.
+- Form fields (16px text, visible labels, large targets): name, phone or email
+  (one field), reply preference radios (Text default), question textarea, Send.
+- Success: "Thank you. I'll be in touch soon, usually the same day." Error:
+  "Something went wrong. Please call or text (707) 583-9472."
+- Wired into hero (`app/page.tsx`), `components/primary-cta.tsx` (covers
+  /about, /faq, /try, /what-is-feldenkrais), pricing, the `/book` card, and the
+  last FAQ item. Plain-text number line under the buttons is unchanged.
+
+### Verification
+
+- `npx tsc --noEmit`: pass
+- `pnpm build`: pass
+- Desktop (live, Playwright): the dialog opens, Book is the dark filled button
+  while Ask is the light outline button, a real submit returned success (Resend
+  accepted the send to bendor.vered@gmail.com).
+- Touch path: verified by DOM and CSS (sms link present with the right href, the
+  coarse-pointer rule shows it and hides the dialog trigger). Not emulated on a
+  physical touch device, so a quick phone check is still worth doing.
+- No em dashes. No chat widget, auto-replies, or SMS service added.
+
 ## Manual to-do for Vered
 
 - [ ] In Cal.com, hide or delete the free 15-minute event type so it is no

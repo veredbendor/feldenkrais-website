@@ -1,7 +1,8 @@
 import type { ElementType } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { BOOKING_PATH, PHONE_SMS, PHONE_DISPLAY } from "@/lib/site"
+import { AskButton } from "@/components/ask-button"
+import { BOOKING_PATH, PHONE_DISPLAY } from "@/lib/site"
 
 export function PricingSection({ as: Heading = "h2" }: { as?: ElementType }) {
   return (
@@ -59,13 +60,10 @@ export function PricingSection({ as: Heading = "h2" }: { as?: ElementType }) {
                     </span>
                   </a>
                 </Button>
-                <Button
-                  asChild
-                  variant="outline"
+                <AskButton
+                  size="default"
                   className="flex-1 rounded-full h-11 border-primary/25 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
-                >
-                  <a href={PHONE_SMS}>Text me a question</a>
-                </Button>
+                />
               </div>
               <p className="text-xs text-muted-foreground text-center">
                 {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons, usually

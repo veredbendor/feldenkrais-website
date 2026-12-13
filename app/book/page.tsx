@@ -1,10 +1,10 @@
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Image from "next/image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { CAL_URL, PHONE_TEL, PHONE_SMS, PHONE_DISPLAY } from "@/lib/site"
+import { CAL_URL, PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
 import { BookingEmbed } from "@/components/booking-embed"
+import { AskButton } from "@/components/ask-button"
 
 export default function BookPage() {
   return (
@@ -84,9 +84,7 @@ export default function BookPage() {
                   <h2 className="text-xl md:text-2xl font-light">Private Session</h2>
                   <p className="text-sm text-muted-foreground">60 min &middot; $120</p>
                 </div>
-                <Button asChild variant="outline" className="w-full border-primary/30">
-                  <a href={PHONE_SMS}>Text me a question</a>
-                </Button>
+                <AskButton size="default" className="w-full border-primary/30" />
                 <p className="text-xs text-muted-foreground text-center">
                   {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons,
                   usually the same day.

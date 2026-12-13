@@ -5,9 +5,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { AskButton } from "@/components/ask-button"
 import { PHONE_DISPLAY } from "@/lib/site"
 
-export const FAQ = [
+export const FAQ: { q: string; a: string; ask?: boolean }[] = [
   {
     q: "What is the Feldenkrais Method?",
     a: "A way of learning to move with less effort. You move slowly and gently, with close attention, and your nervous system works out an easier way to do what you were already doing. It is education, not treatment. Nothing is adjusted, forced or stretched.",
@@ -63,6 +64,7 @@ export const FAQ = [
   {
     q: "Still have a question?",
     a: `Text me at ${PHONE_DISPLAY}.`,
+    ask: true,
   },
 ]
 
@@ -95,6 +97,11 @@ export function FaqSection({ as: Heading = "h2" }: { as?: ElementType }) {
                 </AccordionTrigger>
                 <AccordionContent className="text-base leading-relaxed text-muted-foreground">
                   {item.a}
+                  {item.ask && (
+                    <div className="mt-4">
+                      <AskButton size="default" />
+                    </div>
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}

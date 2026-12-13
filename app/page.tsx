@@ -9,13 +9,13 @@ import { WhatFeldenkraisSection } from "@/components/sections/what-feldenkrais"
 import { PricingSection } from "@/components/sections/pricing"
 import { BioSection } from "@/components/sections/bio"
 import { FaqSection } from "@/components/sections/faq"
+import { AskButton } from "@/components/ask-button"
 import {
   BOOKING_PATH,
   SITE_URL,
   SITE_NAME,
   PHONE_DISPLAY,
   PHONE_TEL,
-  PHONE_SMS,
   EMAIL,
 } from "@/lib/site"
 
@@ -102,14 +102,10 @@ export default function Home() {
                   </span>
                 </a>
               </Button>
-              <Button
-                asChild
+              <AskButton
                 size="lg"
-                variant="outline"
                 className="w-full sm:w-auto rounded-full h-11 px-7 border-primary/25 transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
-              >
-                <a href={PHONE_SMS}>Text me a question</a>
-              </Button>
+              />
             </div>
             <p className="text-xs text-muted-foreground">
               {PHONE_DISPLAY}. Ask anything before you book. I reply between lessons, usually
