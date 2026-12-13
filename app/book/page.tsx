@@ -9,7 +9,7 @@ import { BookingEmbed } from "@/components/booking-embed"
 export default function BookPage() {
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader />
+      <SiteHeader hideCta />
 
       {/* Hero Section */}
       <section className="py-10 md:py-14">
