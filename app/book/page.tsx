@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/site"
@@ -13,6 +14,14 @@ export default function BookPage() {
       <section className="py-10 md:py-14">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center space-y-4">
+            <Image
+              src="/images/sonoma-feldenkrais-session-rohnert-park.webp"
+              alt="Vered guiding a client's knee and foot during a Feldenkrais session"
+              width={1722}
+              height={1148}
+              className="mx-auto w-full max-w-[200px] h-auto rounded-xl"
+              priority
+            />
             <h1 className="text-3xl md:text-4xl font-light tracking-tight text-balance">Book a Private Session</h1>
             <p className="text-base md:text-lg font-light text-muted-foreground">
               For pain that has not resolved, for balance you can trust, and for moving well at any age
