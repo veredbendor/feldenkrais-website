@@ -16,8 +16,8 @@ export function SiteHeader({
       <div className="container mx-auto px-4 py-4 lg:py-5 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
           <Logo className="h-10 w-10 lg:h-12 lg:w-12 text-primary" />
-          <span className="text-xl lg:text-2xl font-semibold">
-            FELDENKRAIS<sup className="text-xs">&reg;</sup>
+          <span className="text-lg sm:text-xl lg:text-2xl font-semibold whitespace-nowrap">
+            SONOMA FELDENKRAIS<sup className="text-xs">&reg;</sup>
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm lg:text-base">
