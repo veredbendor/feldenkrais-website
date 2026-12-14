@@ -13,18 +13,20 @@ export default function BookPage() {
       {/* Header + booking embed. Compact so the scheduler sits above the fold. */}
       <section className="pt-6 md:pt-8 pb-12 md:pb-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center space-y-3">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
             <Image
               src="/images/sonoma-feldenkrais-session-rohnert-park.webp"
               alt="Vered guiding a client's knee and foot during a Feldenkrais session"
               width={1722}
               height={1148}
-              className="mx-auto w-full max-w-[180px] h-auto rounded-xl"
+              className="w-40 sm:w-[180px] h-auto rounded-xl shrink-0"
               priority
             />
-            <h1 className="text-2xl md:text-3xl font-light tracking-tight text-balance">Book a Private Session</h1>
-            <p className="text-base font-medium">60 minutes, $120. Rohnert Park home studio.</p>
-            <div className="flex justify-center">
+            <div className="space-y-1">
+              <h1 className="text-2xl md:text-3xl font-light tracking-tight text-balance">Book a Private Session</h1>
+              <p className="text-base font-medium">60 minutes, $120. Rohnert Park home studio.</p>
+            </div>
+            <div className="sm:ml-auto">
               <AskButton size="default" className="border-primary/30" />
             </div>
           </div>
