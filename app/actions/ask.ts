@@ -44,7 +44,7 @@ export async function sendQuestion(formData: FormData): Promise<AskResult> {
 
   try {
     const { error } = await resend.emails.send({
-      from: process.env.RESEND_FROM ?? "Website Question <onboarding@resend.dev>",
+      from: process.env.RESEND_FROM ?? "Sonoma Feldenkrais <hello@sonomafeldenkrais.com>",
       to: EMAIL,
       replyTo: isEmail ? contact : undefined,
       subject: `Website question from ${name}`,
